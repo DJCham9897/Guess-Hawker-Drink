@@ -15,7 +15,7 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#F4F3EF}
 body{margin:0;min-height:100vh;color:#3A2418;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;font-size:16px;line-height:1.4;background-color:#F4F3EF;overscroll-behavior:none;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 button{font-family:inherit}
-.rd,.btn,.logo,.order-en,.chit-name,.group-title,.dc-name,.verdict-title,.final-score,.rank,.qr-card-title,.score-pill,.answers-title{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.rd,.btn,.logo,.order-en,.chit-name,.card-sg,.chip-sg,.group-title,.dc-name,.verdict-title,.final-score,.rank,.qr-card-title,.score-pill,.answers-title{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 :lang(zh-CN){font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif}
 .ui-svg{display:block;width:22px;height:22px}
 .data-error{position:relative;z-index:80;margin:0;padding:12px 16px;background:#C8442F;color:#FFF7E6;font-size:14px;font-weight:700;border-bottom:3px solid #3A2418}
@@ -114,8 +114,9 @@ button{font-family:inherit}
 .g-extra .card-art,.g-extra .chip-art{background:#DCF3E6}
 .ing-svg{display:block;width:56px;height:56px}
 .ing-fallback{font-size:26px;font-weight:900;color:#3A2418}
-.card-zh{font-size:17px;font-weight:800;line-height:1.15}
-.card-en{margin-top:3px;font-size:12px;font-weight:700;line-height:1.2;color:#6B4E3D}
+.card-sg{max-width:100%;font-size:16.5px;font-weight:900;line-height:1.12}
+.card-sg.squeeze{overflow-wrap:break-word;word-wrap:break-word}
+.card-zh{margin-top:3px;font-size:14px;font-weight:700;line-height:1.2;color:#6B4E3D}
 .card[aria-pressed="true"]{background:#FBE3C8;box-shadow:0 7px 0 #3A2418;-webkit-transform:translateY(-3px);transform:translateY(-3px)}
 .g-milk .card[aria-pressed="true"]{background:#DDF0FA}
 .g-sugar .card[aria-pressed="true"]{background:#FDE3EC}
@@ -208,8 +209,8 @@ button{font-family:inherit}
 .chip-art{flex:0 0 auto;width:42px;height:42px;margin-right:8px}
 .chip .ing-svg{width:36px;height:36px}
 .chip .ing-fallback{font-size:18px}
-.chip-zh{display:block;font-size:15px;font-weight:800;line-height:1.1}
-.chip-en{display:block;font-size:11.5px;font-weight:700;line-height:1.15;color:#6B4E3D}
+.chip-sg{display:block;font-size:15px;font-weight:900;line-height:1.1}
+.chip-zh{display:block;font-size:12.5px;font-weight:700;line-height:1.2;color:#6B4E3D}
 .chip-missed{border-style:dashed;background:#FFF1D6}
 .chip-wrong{background:#FBE0DA}
 .chip-badge{position:absolute;top:-9px;right:-7px;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid #3A2418;border-radius:50%;background:#C8442F;color:#FFF7E6}
@@ -222,8 +223,8 @@ button{font-family:inherit}
 .chips-big .chip{padding:6px 16px 6px 6px}
 .chips-big .chip-art{width:52px;height:52px}
 .chips-big .chip .ing-svg{width:44px;height:44px}
-.chips-big .chip-zh{font-size:17px}
-.chips-big .chip-en{font-size:12.5px}
+.chips-big .chip-sg{font-size:17px}
+.chips-big .chip-zh{font-size:14px}
 
 /* ---------- End / receipt ---------- */
 .screen-end{overflow-x:hidden;padding:22px 16px 130px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(130px + env(safe-area-inset-bottom))}
@@ -312,7 +313,7 @@ noscript p{margin:20px;padding:16px;border:3px solid #3A2418;border-radius:16px;
   .count{min-width:26px;height:26px;margin-left:8px;font-size:14px;line-height:21px}
   .actionbar-in .btn-clear{padding:6px 12px}
   .logo-lg{font-size:34px}
-  .card-zh{font-size:16px}
+  .card-sg{font-size:14.5px;letter-spacing:-.01em}
   .order-en b{font-size:27px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -358,7 +359,7 @@ noscript p{margin:20px;padding:16px;border:3px solid #3A2418;border-radius:16px;
     </header>
     <div class="order-chit" id="g-chit" aria-live="polite">
       <div class="chit-text">
-        <div class="chit-label">Make this drink<span lang="zh-CN">做这杯</span><span class="bonus-tag" id="g-bonus" hidden>Bonus<span lang="zh-CN">奖励题</span></span></div>
+        <div class="chit-label">Order<span lang="zh-CN">点单</span><span class="bonus-tag" id="g-bonus" hidden>Bonus<span lang="zh-CN">奖励题</span></span></div>
         <div class="chit-name" id="g-name"></div>
       </div>
       <div class="chit-art" id="g-art" aria-hidden="true"></div>
@@ -444,7 +445,7 @@ noscript p{margin:20px;padding:16px;border:3px solid #3A2418;border-radius:16px;
   <div class="screen-reverse-body">
     <div class="v-prompt">
       <div class="v-mascot" id="v-mascot"></div>
-      <p class="bubble">What is this drink called? Say it out loud!<span lang="zh-CN">这杯叫什么？大声说出来！</span></p>
+      <p class="bubble">What drink is this ah? Shout it out!<span lang="zh-CN">这杯叫什么？大声喊出来！</span></p>
     </div>
     <div class="chips chips-big v-chips" id="v-chips"></div>
     <div class="flip" id="v-flip">
@@ -502,8 +503,8 @@ noscript p{margin:20px;padding:16px;border:3px solid #3A2418;border-radius:16px;
 /* =====================================================================
    EDIT HERE: the drinks, in the order the Game Master calls them.
    - name:    the Singlish name, shown as the order on the game screen
-   - zh:      Chinese name / description (shown only after Submit, because
-              it often gives the answer away)
+   - zh:      Singapore Chinese name (shown only after Submit, because it
+              often gives the answer away)
    - note, noteZh: one short line explaining the words (English, Chinese),
               shown after Submit
    - answers: every accepted set of ingredient ids. A player scores only
@@ -514,19 +515,19 @@ noscript p{margin:20px;padding:16px;border:3px solid #3A2418;border-radius:16px;
    ===================================================================== */
 var DRINKS = [
   {
-    name: "Kopi", zh: "咖啡（加炼奶）", art: "kopi",
+    name: "Kopi", zh: "咖啡", art: "kopi",
     answers: [["coffee", "condensed"]],
     note: "Kopi is Malay for coffee. It comes with condensed milk unless you ask otherwise.",
     noteZh: "kopi 是马来语的“咖啡”，默认加炼奶。"
   },
   {
-    name: "Teh O", zh: "茶乌（加糖，不加奶）", art: "tehO",
+    name: "Teh O", zh: "茶乌", art: "tehO",
     answers: [["tea", "sugar"]],
     note: "Teh is Hokkien for tea, and O (乌, black) means no milk.",
     noteZh: "teh 是闽南语的“茶”，O 是“乌”，就是不加奶。"
   },
   {
-    name: "Kopi O kosong", zh: "咖啡乌（黑咖啡，无糖）", art: "kopiOKosong",
+    name: "Kopi O kosong", zh: "咖啡乌 kosong", art: "kopiOKosong",
     answers: [["coffee"]],
     note: "O means no milk, and kosong (Malay for empty) means no sugar.",
     noteZh: "O 是不加奶，kosong 是马来语的“空”，就是无糖。"
@@ -534,47 +535,47 @@ var DRINKS = [
   {
     name: "Sugarcane", zh: "甘蔗水", art: "sugarcane",
     answers: [["sugarcane"]],
-    note: "Freshly pressed sugarcane juice, sweet all on its own.",
-    noteZh: "现榨甘蔗汁，本身就很甜。"
+    note: "Kam chia is Hokkien for sugarcane. Freshly pressed, sweet all on its own.",
+    noteZh: "kam chia 是闽南语的“甘蔗”。现榨甘蔗水，本身就很甜。"
   },
   {
     name: "Bandung", zh: "玫瑰奶", art: "bandung",
     answers: [["rose", "condensed"], ["rose", "evaporated"]],
-    note: "Rose syrup plus milk turns this drink bright pink.",
-    noteZh: "玫瑰糖浆加奶，变成粉红色的饮料。"
+    note: "Sirap (rose syrup) plus milk turns this drink bright pink.",
+    noteZh: "sirap（玫瑰糖浆）加奶，变成粉红色的饮料。"
   },
   {
-    name: "Michael Jackson", zh: "豆浆仙草", art: "michaelJackson",
+    name: "Michael Jackson", zh: "豆花水加仙草", art: "michaelJackson",
     answers: [["soya", "grassjelly"]],
-    note: "White soya milk meets black grass jelly, just like his song Black or White.",
-    noteZh: "白豆浆加黑仙草，黑白分明，就像他的歌《Black or White》。"
+    note: "White tau huay chwee (soya milk) meets black chin chow (grass jelly), just like his song Black or White.",
+    noteZh: "白色豆花水加黑色仙草，黑白分明，就像他的歌《Black or White》。"
   },
   {
-    name: "Teh halia", zh: "姜茶（加炼奶）", art: "tehHalia",
+    name: "Teh halia", zh: "姜茶", art: "tehHalia",
     answers: [["tea", "ginger", "condensed"]],
     note: "Halia is Malay for ginger.",
     noteZh: "halia 是马来语的“姜”。"
   },
   {
-    name: "Yuan Yang", zh: "鸳鸯（咖啡加茶）", art: "yuanYang",
+    name: "Yuan Yang", zh: "鸳鸯", art: "yuanYang",
     answers: [["coffee", "tea", "condensed"]],
     note: "鸳鸯 are mandarin ducks that always come in pairs, like the coffee and tea in this cup.",
     noteZh: "鸳鸯总是成双成对，就像这杯里的咖啡和茶。"
   },
   {
-    name: "Barley peng", zh: "冰大麦水", art: "barleyPeng",
+    name: "Barley peng", zh: "薏米冰", art: "barleyPeng",
     answers: [["barley", "sugar", "ice"]],
     note: "Peng is Hokkien for ice (冰).",
     noteZh: "peng 是闽南语的“冰”。"
   },
   {
-    name: "Teh C gao siew dai", zh: "淡奶浓茶，少糖", art: "tehCGaoSiewDai",
+    name: "Teh C gao siew dai", zh: "茶C厚少甜", art: "tehCGaoSiewDai",
     answers: [["tea", "evaporated", "strong", "lesssugar"]],
     note: "C means evaporated milk, gao (厚) means thick or strong, and siew dai (少甜) means less sweet.",
     noteZh: "C 指淡奶，gao 是“厚”（浓），siew dai 是“少甜”（少糖）。"
   },
   {
-    name: "Kopi C po ga dai peng", zh: "冰淡奶咖啡（偏淡，多糖）", art: "kopiCPoGaDaiPeng",
+    name: "Kopi C po ga dai peng", zh: "咖啡C薄加甜冰", art: "kopiCPoGaDaiPeng",
     answers: [["coffee", "evaporated", "weak", "moresugar", "ice"]],
     note: "Po (薄) means thin or weak, ga dai (加甜) means extra sweet, and peng means ice.",
     noteZh: "po 是“薄”（淡），ga dai 是“加甜”（多糖），peng 是“冰”。"
@@ -587,44 +588,46 @@ var DRINKS = [
   }
 ];
 
-/* Ingredient groups (headings on the game screen). */
+/* Ingredient groups (headings on the game screen).
+   sg = Singlish heading, zh = Singapore Chinese. */
 var GROUPS = [
-  { id: "base",  en: "Base",   zh: "主料" },
-  { id: "milk",  en: "Milk",   zh: "奶" },
-  { id: "sugar", en: "Sugar",  zh: "糖", hint: "Pick one", hintZh: "选一个" },
-  { id: "extra", en: "Extras", zh: "其他" }
+  { id: "base",  sg: "Kopi, teh or what?", zh: "咖啡、茶还是什么？" },
+  { id: "milk",  sg: "Milk want or not?",  zh: "奶要不要？" },
+  { id: "sugar", sg: "How sweet ah?",      zh: "要多甜？", hint: "One only", hintZh: "只能一个" },
+  { id: "extra", sg: "Anything else?",     zh: "还要什么？" }
 ];
 
-/* Ingredient buttons. Buttons that share a pickOne value turn each other off. */
+/* Ingredient buttons: sg = Singlish (big), zh = Singapore Chinese (small).
+   Buttons that share a pickOne value turn each other off. */
 var INGREDIENTS = [
-  { id: "coffee",     group: "base",  zh: "咖啡",     en: "Coffee" },
-  { id: "tea",        group: "base",  zh: "茶",       en: "Tea" },
-  { id: "milo",       group: "base",  zh: "美禄",     en: "Milo" },
-  { id: "soya",       group: "base",  zh: "豆浆",     en: "Soya milk" },
-  { id: "sugarcane",  group: "base",  zh: "甘蔗",     en: "Sugarcane" },
-  { id: "rose",       group: "base",  zh: "玫瑰糖浆", en: "Rose syrup" },
-  { id: "barley",     group: "base",  zh: "大麦",     en: "Barley" },
-  { id: "grassjelly", group: "base",  zh: "仙草",     en: "Grass jelly" },
-  { id: "lime",       group: "base",  zh: "酸柑",     en: "Lime" },
-  { id: "ginger",     group: "base",  zh: "姜",       en: "Ginger" },
-  { id: "condensed",  group: "milk",  zh: "炼奶",     en: "Condensed milk" },
-  { id: "evaporated", group: "milk",  zh: "淡奶",     en: "Evaporated milk" },
-  { id: "sugar",      group: "sugar", zh: "糖",       en: "Sugar",      pickOne: "sweet" },
-  { id: "lesssugar",  group: "sugar", zh: "少糖",     en: "Less sugar", pickOne: "sweet" },
-  { id: "moresugar",  group: "sugar", zh: "多糖",     en: "More sugar", pickOne: "sweet" },
-  { id: "ice",        group: "extra", zh: "冰",       en: "Ice" },
-  { id: "strong",     group: "extra", zh: "浓",       en: "Strong",     pickOne: "strength" },
-  { id: "weak",       group: "extra", zh: "淡",       en: "Weak",       pickOne: "strength" },
-  { id: "milopowder", group: "extra", zh: "加美禄粉", en: "Extra Milo powder" }
+  { id: "coffee",     group: "base",  sg: "Kopi",              zh: "咖啡" },
+  { id: "tea",        group: "base",  sg: "Teh",               zh: "茶" },
+  { id: "milo",       group: "base",  sg: "Milo",              zh: "美禄" },
+  { id: "soya",       group: "base",  sg: "Tau huay chwee",    zh: "豆花水" },
+  { id: "sugarcane",  group: "base",  sg: "Kam chia",          zh: "甘蔗" },
+  { id: "rose",       group: "base",  sg: "Sirap",             zh: "玫瑰糖浆" },
+  { id: "barley",     group: "base",  sg: "Barley",            zh: "薏米" },
+  { id: "grassjelly", group: "base",  sg: "Chin chow",         zh: "仙草" },
+  { id: "lime",       group: "base",  sg: "Limau",             zh: "酸柑" },
+  { id: "ginger",     group: "base",  sg: "Halia",             zh: "姜" },
+  { id: "condensed",  group: "milk",  sg: "Condensed milk",    zh: "炼奶" },
+  { id: "evaporated", group: "milk",  sg: "C",                 zh: "淡奶" },
+  { id: "sugar",      group: "sugar", sg: "Got sugar",         zh: "有糖",  pickOne: "sweet" },
+  { id: "lesssugar",  group: "sugar", sg: "Siew dai",          zh: "少甜",  pickOne: "sweet" },
+  { id: "moresugar",  group: "sugar", sg: "Ga dai",            zh: "加甜",  pickOne: "sweet" },
+  { id: "ice",        group: "extra", sg: "Peng",              zh: "冰" },
+  { id: "strong",     group: "extra", sg: "Gao",               zh: "厚",    pickOne: "strength" },
+  { id: "weak",       group: "extra", sg: "Po",                zh: "薄",    pickOne: "strength" },
+  { id: "milopowder", group: "extra", sg: "Extra Milo powder", zh: "加美禄粉" }
 ];
 
 /* Titles on the final receipt (min = score out of 12). */
 var RANKS = [
-  { min: 12, en: "Drink stall boss",  zh: "饮料档老板" },
-  { min: 9,  en: "Kopi master",       zh: "咖啡达人" },
-  { min: 6,  en: "Kopitiam regular",  zh: "咖啡店熟客" },
-  { min: 3,  en: "Learning fast",     zh: "进步神速" },
-  { min: 0,  en: "First time here",   zh: "第一次来" }
+  { min: 12, sg: "Drink stall boss", zh: "饮料档老板" },
+  { min: 9,  sg: "Steady lah",       zh: "稳啦！" },
+  { min: 6,  sg: "Can lah",          zh: "可以啦" },
+  { min: 3,  sg: "A bit blur",       zh: "有点 blur" },
+  { min: 0,  sg: "Blur like sotong", zh: "超级 blur" }
 ];
 </script>
 
@@ -1079,7 +1082,7 @@ var QR = (function () {
     return art("mascot", mood, "mascot-svg") || art("mascot", "happy", "mascot-svg") || '<span class="mascot-fallback"></span>';
   }
   function ingArt(ing) {
-    return art("ing", ing.id, "ing-svg") || '<span class="ing-fallback" lang="zh-CN">' + esc(String(ing.zh || ing.en || "?").charAt(0)) + '</span>';
+    return art("ing", ing.id, "ing-svg") || '<span class="ing-fallback" lang="zh-CN">' + esc(String(ing.zh || ing.sg || "?").charAt(0)) + '</span>';
   }
   function drinkArt(d, cls) {
     cls = cls || "drink-svg";
@@ -1155,6 +1158,7 @@ var QR = (function () {
   function show(id) {
     for (var n = 0; n < SCREENS.length; n++) $(SCREENS[n]).hidden = SCREENS[n] !== id;
     doc.body.setAttribute("data-screen", id);
+    if (id === "s-game") fitLabels();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -1175,17 +1179,34 @@ var QR = (function () {
         if (ing.group !== g.id) continue;
         cards += '<button type="button" class="card" data-id="' + esc(ing.id) + '" aria-pressed="false">' +
           '<span class="card-art">' + ingArt(ing) + '</span>' +
+          '<span class="card-sg">' + esc(ing.sg) + '</span>' +
           '<span class="card-zh" lang="zh-CN">' + esc(ing.zh) + '</span>' +
-          '<span class="card-en">' + esc(ing.en) + '</span>' +
           '<span class="chop">' + icon("check") + '</span></button>';
       }
       if (!cards) continue;
-      html += '<section class="group g-' + esc(g.id) + '"><h2 class="group-title"><span>' + esc(g.en) + '</span>' +
+      html += '<section class="group g-' + esc(g.id) + '"><h2 class="group-title"><span>' + esc(g.sg) + '</span>' +
         '<span class="gt-zh" lang="zh-CN">' + esc(g.zh) + '</span>' +
         (g.hint ? '<span class="gt-hint">' + esc(g.hint) + '<span lang="zh-CN">' + esc(g.hintZh || "") + '</span></span>' : "") +
         '</h2><div class="cards">' + cards + '</div></section>';
     }
     $("board").innerHTML = html;
+  }
+  /* Shrink any Singlish label whose longest word is wider than its card,
+     so words never split mid-way (phone fonts differ in width). */
+  function fitLabels() {
+    var els = $("board").getElementsByTagName("span"), n, el, size;
+    for (n = 0; n < els.length; n++) {
+      el = els[n];
+      if (el.className.indexOf("card-sg") !== 0) continue;
+      el.className = "card-sg";
+      el.style.fontSize = "";
+      size = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+      while (el.scrollWidth > el.clientWidth + 1 && size > 11) {
+        size -= 0.5;
+        el.style.fontSize = size + "px";
+      }
+      if (el.scrollWidth > el.clientWidth + 1) el.className = "card-sg squeeze";
+    }
   }
   function pickList() {
     var out = [];
@@ -1272,8 +1293,8 @@ var QR = (function () {
     else if (mod === "missed") badge = '<span class="chip-badge miss">' + icon("question") + '</span>';
     return '<span class="chip g-' + esc(ing.group) + (mod ? " chip-" + mod : "") + '">' +
       '<span class="chip-art">' + ingArt(ing) + '</span><span>' +
-      '<span class="chip-zh" lang="zh-CN">' + esc(ing.zh) + '</span>' +
-      '<span class="chip-en">' + esc(ing.en) + '</span></span>' + badge + '</span>';
+      '<span class="chip-sg">' + esc(ing.sg) + '</span>' +
+      '<span class="chip-zh" lang="zh-CN">' + esc(ing.zh) + '</span></span>' + badge + '</span>';
   }
   function chipList(ids, modFor) {
     var s = sortIds(ids), html = "";
@@ -1333,13 +1354,13 @@ var QR = (function () {
     $("r-verdict").className = "verdict " + (r.ok ? "is-ok" : "is-bad");
     $("r-mascot").innerHTML = mascot(r.ok ? "cheer" : "oops");
     if (r.ok) {
-      $("r-title").innerHTML = 'Correct!<span lang="zh-CN">答对了！</span>';
+      $("r-title").innerHTML = 'Shiok!<span lang="zh-CN">爽！</span>';
       $("r-sub").innerHTML = game.streak >= 2 ?
         'Combo x' + game.streak + '<span lang="zh-CN">连对 ' + game.streak + ' 杯</span>' :
         '+1 point<span lang="zh-CN">加 1 分</span>';
     } else {
-      $("r-title").innerHTML = 'Not quite!<span lang="zh-CN">差一点！</span>';
-      $("r-sub").innerHTML = 'Check the ingredients below<span lang="zh-CN">看看正确配料</span>';
+      $("r-title").innerHTML = 'Alamak!<span lang="zh-CN">哎呀！</span>';
+      $("r-sub").innerHTML = 'See what goes in<span lang="zh-CN">看看要放什么</span>';
     }
     $("r-front").innerHTML = drinkFront(d, game.index + 1);
     $("r-correct").innerHTML = chipList(target, r.ok ? null : function (id) {
@@ -1349,7 +1370,7 @@ var QR = (function () {
     for (n = 0; n < d.answers.length; n++) {
       if (n === r.match) continue;
       other = d.answers[n];
-      alt += '<p class="alt-or">This also counts<span lang="zh-CN"> 这样也算对</span></p><div class="chips">' + chipList(other, null) + '</div>';
+      alt += '<p class="alt-or">This one also can<span lang="zh-CN"> 这样也可以</span></p><div class="chips">' + chipList(other, null) + '</div>';
     }
     $("r-alt").innerHTML = alt;
     $("r-yours-wrap").hidden = r.ok;
@@ -1399,7 +1420,7 @@ var QR = (function () {
     $("e-total").textContent = "/ " + total;
     $("e-mascot").innerHTML = mascot(game.score * 2 >= total ? "cheer" : "happy");
     var rankEl = $("e-rank");
-    rankEl.innerHTML = esc(rank.en) + '<span lang="zh-CN">' + esc(rank.zh) + '</span>';
+    rankEl.innerHTML = esc(rank.sg) + '<span lang="zh-CN">' + esc(rank.zh) + '</span>';
     rankEl.className = "rank";
     var scoreEl = $("e-score"), target = game.score, token = ++endToken, v = 0;
     function stamp() { if (token === endToken) restartAnim(rankEl, "stamped"); }
@@ -1522,6 +1543,7 @@ var QR = (function () {
     $("q-back").onclick = closeQr;
     $("q-wifi-show").onclick = showWifiQr;
 
+    window.addEventListener("resize", function () { if (!$("s-game").hidden) fitLabels(); }, false);
     if (window.location.hash === "#qr") openQr(); else show("s-start");
   }
   init();

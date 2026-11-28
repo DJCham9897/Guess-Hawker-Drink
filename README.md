@@ -80,8 +80,11 @@ Open `index.html` in any text editor. The `DRINKS` list is at the top of the fir
   - milk: `condensed`, `evaporated`
   - sugar: `sugar`, `lesssugar`, `moresugar`
   - extras: `ice`, `strong`, `weak`, `milopowder`
-- **Pick-one groups:** the sugar levels go together (a phone can't pick 糖 and
-  少糖 at once), and so do `strong` and `weak`.
+- **Button labels:** each ingredient has `sg` (the Singlish word, shown big) and
+  `zh` (Singapore Chinese, shown small), for example `sg: "Siew dai", zh: "少甜"`.
+  Group headings use the same two fields.
+- **Pick-one groups:** the sugar levels go together (a phone can't pick Got sugar
+  有糖 and Siew dai 少甜 at once), and so do Gao 厚 and Po 薄 (`strong`, `weak`).
 - **Order:** the drinks are played in list order, and the list can be any length.
 - **Typos:** if an id is mistyped, a red banner at the top of the page names the
   problem.
