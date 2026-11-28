@@ -82,11 +82,14 @@ button{font-family:inherit}
 .dot:empty{width:12px;height:12px;margin:4px 4px;border-radius:50%;background:currentColor}
 .game-head{position:-webkit-sticky;position:sticky;top:0;z-index:20;padding-bottom:8px;background:#F4F3EF}
 .game-head .topbar{position:static}
-.order-chit{max-width:560px;margin:10px 14px 0;padding:9px 16px 12px;border:2.5px solid #3A2418;border-radius:16px;background:#FFFDF7;box-shadow:0 4px 0 #3A2418}
+.order-chit{display:flex;align-items:center;max-width:560px;margin:10px 14px 0;padding:9px 12px 12px 16px;border:2.5px solid #3A2418;border-radius:16px;background:#FFFDF7;box-shadow:0 4px 0 #3A2418}
 @media (min-width:589px){.order-chit{margin-left:auto;margin-right:auto}}
 .order-chit.drop{-webkit-animation:chitIn .4s cubic-bezier(.3,1.5,.5,1);animation:chitIn .4s cubic-bezier(.3,1.5,.5,1)}
 @-webkit-keyframes chitIn{from{opacity:0;-webkit-transform:translateY(-10px) rotate(-1.5deg)}to{opacity:1;-webkit-transform:none}}
 @keyframes chitIn{from{opacity:0;transform:translateY(-10px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.chit-text{flex:1 1 auto;min-width:0}
+.chit-art{flex:0 0 auto;width:74px;height:74px;margin:-6px 0 -8px 10px}
+.chit-svg{display:block;width:74px;height:74px}
 .chit-label{display:flex;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:800;color:#6B4E3D}
 .chit-label span[lang]{margin-left:6px}
 .chit-name{margin-top:2px;color:#3A2418;font-size:30px;font-weight:900;line-height:1.08;letter-spacing:-.01em;overflow-wrap:break-word;word-wrap:break-word}
@@ -304,6 +307,7 @@ noscript p{margin:20px;padding:16px;border:3px solid #3A2418;border-radius:16px;
 
 @media (max-width:360px){
   .chit-name{font-size:26px}
+  .chit-art,.chit-svg{width:62px;height:62px}
   .btn{font-size:17px;padding:10px 16px}
   .count{min-width:26px;height:26px;margin-left:8px;font-size:14px;line-height:21px}
   .actionbar-in .btn-clear{padding:6px 12px}
@@ -353,8 +357,11 @@ noscript p{margin:20px;padding:16px;border:3px solid #3A2418;border-radius:16px;
       <div class="score-pill" aria-label="Score"><span class="coin" id="g-coin"></span><b id="g-score">0</b></div>
     </header>
     <div class="order-chit" id="g-chit" aria-live="polite">
-      <div class="chit-label">Make this drink<span lang="zh-CN">做这杯</span><span class="bonus-tag" id="g-bonus" hidden>Bonus<span lang="zh-CN">奖励题</span></span></div>
-      <div class="chit-name" id="g-name"></div>
+      <div class="chit-text">
+        <div class="chit-label">Make this drink<span lang="zh-CN">做这杯</span><span class="bonus-tag" id="g-bonus" hidden>Bonus<span lang="zh-CN">奖励题</span></span></div>
+        <div class="chit-name" id="g-name"></div>
+      </div>
+      <div class="chit-art" id="g-art" aria-hidden="true"></div>
     </div>
   </div>
   <div class="progress" id="g-progress" aria-hidden="true"></div>
@@ -1074,8 +1081,9 @@ var QR = (function () {
   function ingArt(ing) {
     return art("ing", ing.id, "ing-svg") || '<span class="ing-fallback" lang="zh-CN">' + esc(String(ing.zh || ing.en || "?").charAt(0)) + '</span>';
   }
-  function drinkArt(d) {
-    return art("drink", d.art, "drink-svg") || art("drink", "generic", "drink-svg") || mascot("happy").replace("mascot-svg", "drink-svg");
+  function drinkArt(d, cls) {
+    cls = cls || "drink-svg";
+    return art("drink", d.art, cls) || art("drink", "generic", cls) || mascot("happy").replace("mascot-svg", cls);
   }
 
   /* ---------- Data ---------- */
@@ -1239,6 +1247,7 @@ var QR = (function () {
     $("g-score").textContent = game.score;
     $("g-bonus").hidden = !d.bonus;
     $("g-name").textContent = d.name;
+    $("g-art").innerHTML = drinkArt(d, "chit-svg");
     restartAnim($("g-chit"), "drop");
     game.picks = {};
     cards = $("board").getElementsByTagName("button");

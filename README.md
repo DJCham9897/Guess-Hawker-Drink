@@ -21,7 +21,7 @@ big final score on a kopitiam "receipt" for the Game Master.
    the page's own address appears.
 3. Players scan it with WeChat or their camera and tap **Start**.
 4. Each phone shows the drink to make, for example "Drink 4 of 12" with
-   **Teh halia** on an order ticket. Calling it out is optional; players who
+   **Teh halia** and its picture on an order ticket. Calling it out is optional; players who
    can't hear just read it. The Chinese name and meaning appear after Submit.
 5. At the end, players show their final score. **Restart** resets a phone for the
    next group.
