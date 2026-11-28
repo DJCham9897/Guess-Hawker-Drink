@@ -1,8 +1,9 @@
 # Guess the Kopitiam Drink 猜猜咖啡店饮料
 
 A quick, cute phone game for a Singapore–China cultural-exchange station.
-The Game Master calls a drink in Singlish ("Drink 4: Teh halia"). Each player
-taps the ingredients on their own phone and submits. A drink scores 1 point
+Each phone shows a drink order in Singlish, such as "Teh halia", so nobody has
+to hear it over a noisy room. The Game Master can still call it out for fun.
+Each player taps the ingredients on their own phone and submits. A drink scores 1 point
 only when every ingredient is exactly right. After 12 drinks the phone shows a
 big final score on a kopitiam "receipt" for the Game Master.
 
@@ -19,8 +20,9 @@ big final score on a kopitiam "receipt" for the Game Master.
 2. Tap **Game Master: show the QR code**, or add `#qr` to the address. A big QR code of
    the page's own address appears.
 3. Players scan it with WeChat or their camera and tap **Start**.
-4. Call the drinks in order (Drink 1 to 12). Each phone shows only "Drink 4 of 12",
-   never the name.
+4. Each phone shows the drink to make, for example "Drink 4 of 12" with
+   **Teh halia** on an order ticket. Calling it out is optional; players who
+   can't hear just read it. The Chinese name and meaning appear after Submit.
 5. At the end, players show their final score. **Restart** resets a phone for the
    next group.
 
