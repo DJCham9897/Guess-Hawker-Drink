@@ -14,8 +14,9 @@ big final score on a little "receipt" for the Game Master.
   also works when opened straight from a file (see "Tablet backup").
 - **Reverse mode:** shows a drink's ingredients so players can shout its name.
 
-**Live link:** https://djcham9897.github.io/Guess-Kopitiam-Drink/
-(GitHub Pages; test it from mainland China before relying on it).
+**Live link:** https://djcham9897.github.io/Guess-Hawker-Drink/
+(GitHub Pages. The github.io host opened fine in WeChat from mainland China in
+Nov 2026; retest closer to the trip.)
 **QR code for that link:** [`qr/hawker-drink-qr.png`](qr/hawker-drink-qr.png), black on white with
 high error correction. It points straight at the link, with no URL shortener.
 
