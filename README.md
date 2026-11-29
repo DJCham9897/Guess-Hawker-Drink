@@ -14,6 +14,11 @@ big final score on a kopitiam "receipt" for the Game Master.
   also works when opened straight from a file (see "Tablet backup").
 - **Reverse mode:** shows a drink's ingredients so players can shout its name.
 
+**Live link:** https://djcham9897.github.io/Guess-Kopitiam-Drink/
+(GitHub Pages; test it from mainland China before relying on it).
+**QR code for that link:** [`qr/kopitiam-qr.png`](qr/kopitiam-qr.png), black on white with
+high error correction. It points straight at the link, with no URL shortener.
+
 ## Running the station
 
 1. Open the game on the Game Master's laptop.
