@@ -1,11 +1,11 @@
-# Guess the Kopitiam Drink 猜猜咖啡店饮料
+# Guess the Hawker Drink 猜猜小贩中心饮料
 
 A quick, cute phone game for a Singapore–China cultural-exchange station.
 Each phone shows a drink order in Singlish, such as "Teh halia", so nobody has
 to hear it over a noisy room. The Game Master can still call it out for fun.
 Each player taps the ingredients on their own phone and submits. A drink scores 1 point
 only when every ingredient is exactly right. After 12 drinks the phone shows a
-big final score on a kopitiam "receipt" for the Game Master.
+big final score on a little "receipt" for the Game Master.
 
 - **One file:** `index.html` holds the whole game, including CSS, JavaScript and
   all the drawings. It makes no network requests, stores nothing on the phone and
@@ -16,7 +16,7 @@ big final score on a kopitiam "receipt" for the Game Master.
 
 **Live link:** https://djcham9897.github.io/Guess-Kopitiam-Drink/
 (GitHub Pages; test it from mainland China before relying on it).
-**QR code for that link:** [`qr/kopitiam-qr.png`](qr/kopitiam-qr.png), black on white with
+**QR code for that link:** [`qr/hawker-drink-qr.png`](qr/hawker-drink-qr.png), black on white with
 high error correction. It points straight at the link, with no URL shortener.
 
 ## Running the station

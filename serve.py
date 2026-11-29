@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve "Guess the Kopitiam Drink" from this laptop, with no internet needed.
+"""Serve "Guess the Hawker Drink" from this laptop, with no internet needed.
 
 1. Connect this laptop and the players' phones to the same Wi-Fi
    (a phone hotspot or a travel router works well).
@@ -79,7 +79,7 @@ def main():
     addresses = lan_addresses()
     play = "http://{}:{}/".format(addresses[0], port)
     print("")
-    print("Guess the Kopitiam Drink is running on this laptop.")
+    print("Guess the Hawker Drink is running on this laptop.")
     print("  Players open:   " + play)
     for extra in addresses[1:]:
         print("  (or try        http://{}:{}/ )".format(extra, port))
