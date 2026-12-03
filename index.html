@@ -1533,6 +1533,8 @@ var QR = (function () {
     $("b-start").onclick = startGame;
     $("b-reverse").onclick = function () { rev.bag = []; revNext(); show("s-reverse"); guard(350); };
     $("b-qr").onclick = openQr;
+    /* Opened straight from a file (e.g. the offline kit): phones can't reach it, so hide the QR link. */
+    if (window.location.protocol === "file:") $("b-qr").hidden = true;
     $("board").onclick = onBoardClick;
     $("g-clear").onclick = function () { game.picks = {}; syncBoard(null, null); };
     $("g-submit").onclick = submit;

@@ -32,8 +32,9 @@ high error correction. It points straight at the link, with no URL shortener.
 5. At the end, players show their final score. **Restart** resets a phone for the
    next group.
 
-If the game was opened from a file, the QR screen explains that phones can't use
-that address. Use a hosted link or the offline mode below instead.
+When the game is opened straight from a file (for example from the offline kit
+in `Games/`), the QR link is hidden, because phones can't reach a file on your
+laptop. Use the hosted link or the offline mode below instead.
 
 ## Offline mode (no internet at the venue)
 
